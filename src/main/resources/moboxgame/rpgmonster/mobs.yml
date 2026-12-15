@@ -1,0 +1,207 @@
+# MoBoxGame-RPGMonster 怪物配置示例
+# 可在本文件 mobs 节点下新增怪物，也可在 mobs/ 目录创建任意 *.yml 文件。
+# 本文件只读加载，插件不会写回，因此注释、缩进和未知键都会保留。
+# 名牌占位符：{id}、{mob}、{level}、{health}、{max_health}、{permission:权限节点}
+# 颜色使用 & 代码；{permission:...} 以怪物附近最近玩家权限解析。
+config-version: 1
+
+mobs:
+  corrupt-knight:
+    display-name: "&c腐败骑士 &7[Lv.{level}]"
+    level: 8
+    entity-type: ZOMBIE
+    max-health: 160.0
+    attack-damage: 9.0
+    movement-speed: 0.27
+    armor: 8.0
+    armor-toughness: 3.0
+    knockback-resistance: 0.25
+    follow-range: 24.0
+    faction: undead
+    hostile: true
+    friendly-fire: false
+    persistent: true
+    natural-despawn: false
+    show-nameplate: true
+    show-health-bar: true
+    name-permission: ""
+    can-pickup-items: false
+    clear-vanilla-drops: true
+    dropped-experience: 20
+    kill-points: 15
+    equipment:
+      main-hand:
+        material: IRON_SWORD
+        display-name: "&6腐朽之刃"
+        unbreakable: true
+        enchantments:
+          sharpness: 3
+          fire_aspect: 1
+      helmet: IRON_HELMET
+      chestplate: CHAINMAIL_CHESTPLATE
+      leggings: IRON_LEGGINGS
+      boots: IRON_BOOTS
+    drops:
+      - material: DIAMOND
+        amount: 1
+        max-amount: 2
+        chance: 0.35
+        level-points: 10
+      - material: GOLD_INGOT
+        amount: 2
+        max-amount: 4
+        chance: 0.8
+      - material: ROTTEN_FLESH
+        chance: 1.0
+    abilities:
+      - id: heavy-strike
+        type: melee
+        trigger: hit
+        chance: 0.3
+        cooldown-seconds: 3.5
+        range: 3.5
+        target: nearest-player
+        params:
+          damage: 14.0
+          knockback: 0.55
+      - id: knockback-slam
+        type: knockback
+        trigger: timer
+        interval-seconds: 8.0
+        cooldown-seconds: 6.0
+        chance: 0.65
+        range: 4.0
+        target: all-players
+        params:
+          strength: 1.0
+          vertical: 0.35
+      - id: unholy-shield
+        type: shield
+        trigger: health-phase
+        health-percent-min: 0.0
+        health-percent-max: 50.0
+        once: true
+        cooldown-seconds: 18.0
+        chance: 1.0
+        target: self
+        params:
+          amount: 30.0
+      - id: raise-dead
+        type: summon
+        trigger: kill
+        chance: 0.35
+        cooldown-seconds: 8.0
+        target: self
+        params:
+          mob: skeleton-guard
+          count: 1
+      - id: death-burst
+        type: area-damage
+        trigger: death
+        chance: 1.0
+        range: 5.0
+        target: all-players
+        params:
+          damage: 8.0
+
+  skeleton-guard:
+    display-name: "&6烈焰守卫 &7[Lv.{level}]"
+    level: 6
+    entity-type: SKELETON
+    max-health: 90.0
+    attack-damage: 6.0
+    movement-speed: 0.3
+    armor: 3.0
+    armor-toughness: 1.0
+    follow-range: 28.0
+    faction: undead
+    hostile: true
+    friendly-fire: false
+    persistent: true
+    natural-despawn: false
+    show-nameplate: true
+    show-health-bar: true
+    clear-vanilla-drops: true
+    dropped-experience: 12
+    kill-points: 8
+    equipment:
+      main-hand: BOW
+      helmet: CHAINMAIL_HELMET
+    drops:
+      - material: ARROW
+        amount: 2
+        max-amount: 5
+        chance: 0.75
+      - material: EMERALD
+        chance: 0.2
+        level-points: 5
+    abilities:
+      - id: flaming-shot
+        type: ranged
+        trigger: timer
+        interval-seconds: 2.5
+        cooldown-seconds: 2.5
+        chance: 0.9
+        range: 20.0
+        target: nearest-player
+        params:
+          speed: 1.8
+          damage: 7.0
+          knockback: 1
+      - id: ignite-arrow
+        type: fire
+        trigger: hit
+        chance: 0.35
+        cooldown-seconds: 4.0
+        range: 18.0
+        target: nearest-player
+        params:
+          damage: 5.0
+          fire-ticks: 80
+      - id: storm-mark
+        type: lightning
+        trigger: timer
+        interval-seconds: 14.0
+        cooldown-seconds: 12.0
+        chance: 0.45
+        range: 18.0
+        target: random-player
+        params:
+          effect-only: true
+          damage: 9.0
+      - id: smoke-dash
+        type: dash
+        trigger: health-phase
+        health-percent-min: 0.0
+        health-percent-max: 40.0
+        once: true
+        cooldown-seconds: 15.0
+        chance: 1.0
+        range: 12.0
+        target: nearest-player
+        params:
+          strength: 1.25
+          vertical: 0.2
+          damage: 4.0
+      - id: shadow-pull
+        type: pull
+        trigger: timer
+        interval-seconds: 10.0
+        cooldown-seconds: 9.0
+        chance: 0.5
+        range: 10.0
+        target: nearest-player
+        params:
+          strength: 1.1
+          vertical: 0.25
+      - id: heal-self
+        type: heal
+        trigger: health-phase
+        health-percent-min: 0.0
+        health-percent-max: 30.0
+        once: true
+        cooldown-seconds: 20.0
+        chance: 1.0
+        target: self
+        params:
+          amount: 20.0

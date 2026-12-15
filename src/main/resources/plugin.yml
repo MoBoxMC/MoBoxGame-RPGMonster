@@ -1,0 +1,62 @@
+name: MoBoxGame-RPGMonster
+main: org.moboxmc.MoBoxGame.RPGMonster.MoBoxGameRPGMonster
+version: 0.1.0-SNAPSHOT
+api-version: '26.3'
+description: MoBoxGame 配置化 RPG 怪物、技能与刷怪点插件
+author: MoBoxMC
+website: https://github.com/MoBoxMC/MoBoxGame-RPGMonster
+load: POSTWORLD
+depend: [MoBoxGame-Lib]
+softdepend: [MoBoxGame-Level]
+
+commands:
+  rpgmonster:
+    description: RPG 怪物生成、刷怪点与管理命令
+    usage: /rpgmonster <help|spawn|spawner|killall|reload|status>
+    aliases: [rpgm]
+
+permissions:
+  moboxgame.rpgmonster.admin:
+    description: 允许使用全部 RPG 怪物管理功能
+    default: op
+    children:
+      moboxgame.rpgmonster.command.help: true
+      moboxgame.rpgmonster.spawn: true
+      moboxgame.rpgmonster.spawner.create: true
+      moboxgame.rpgmonster.spawner.start: true
+      moboxgame.rpgmonster.spawner.stop: true
+      moboxgame.rpgmonster.spawner.remove: true
+      moboxgame.rpgmonster.spawner.list: true
+      moboxgame.rpgmonster.killall: true
+      moboxgame.rpgmonster.reload: true
+      moboxgame.rpgmonster.status: true
+  moboxgame.rpgmonster.command.help:
+    description: 查看 RPG 怪物命令帮助
+    default: true
+  moboxgame.rpgmonster.spawn:
+    description: 按怪物 ID 生成自定义怪物
+    default: op
+  moboxgame.rpgmonster.spawner.create:
+    description: 创建持久化刷怪点
+    default: op
+  moboxgame.rpgmonster.spawner.start:
+    description: 启动刷怪点
+    default: op
+  moboxgame.rpgmonster.spawner.stop:
+    description: 停止刷怪点
+    default: op
+  moboxgame.rpgmonster.spawner.remove:
+    description: 移除刷怪点
+    default: op
+  moboxgame.rpgmonster.spawner.list:
+    description: 查看刷怪点列表
+    default: op
+  moboxgame.rpgmonster.killall:
+    description: 清理全部或指定 ID 的自定义怪物
+    default: op
+  moboxgame.rpgmonster.reload:
+    description: 热重载 RPG 怪物配置
+    default: op
+  moboxgame.rpgmonster.status:
+    description: 查看 RPG 怪物运行状态
+    default: op

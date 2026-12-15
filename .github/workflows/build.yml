@@ -1,0 +1,51 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RPGMonster
+        uses: actions/checkout@v4
+
+      - name: Checkout MoBoxGame-Lib
+        uses: actions/checkout@v4
+        with:
+          repository: MoBoxMC/MoBoxGame-Lib
+          path: dependencies/MoBoxGame-Lib
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Install shared Lib
+        run: mvn -B -f dependencies/MoBoxGame-Lib/pom.xml install
+
+      - name: Build, test and verify
+        run: |
+          chmod +x mvnw scripts/verify-jar.sh
+          ./mvnw -B clean verify
+          ./scripts/verify-jar.sh target/MoBoxGame-RPGMonster.jar
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/**
+          if-no-files-found: ignore
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoBoxGame-RPGMonster
+          path: target/MoBoxGame-RPGMonster.jar

@@ -1,0 +1,24 @@
+# MoBoxGame-RPGMonster 刷怪点配置
+# 本文件为只读配置，插件不会覆盖或删除其中的注释与未知键。
+# 使用 /rpgmonster spawner create 创建的刷怪点保存在 generated-spawners.yml。
+config-version: 1
+
+# 刷怪点配置示例（取消注释后执行 /rpgmonster reload）：
+# spawners:
+#   undead-camp:
+#     mob: corrupt-knight
+#     world: world
+#     x: 100.5
+#     y: 64.0
+#     z: 100.5
+#     radius: 8.0
+#     interval-seconds: 30
+#     max-alive: 3
+#     enabled: true
+#     conditions:
+#       min-players: 1
+#       player-radius: 16.0
+#       time-min: 0
+#       time-max: 24000
+#       weather: any
+spawners: {}

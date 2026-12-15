@@ -1,0 +1,44 @@
+# MoBoxGame-RPGMonster 全局配置文件
+# 所有键名使用小写短横线；修改后执行 /rpgmonster reload 热重载。
+config-version: 1
+
+# 当前后端实例标识；修改后需要重启服务器才能生效。
+server-id: "rpgmonster-01"
+
+# 消息文件名，必须位于插件数据目录内。
+messages.file: "messages.yml"
+
+# 输出更多调试日志；生产环境建议关闭。
+debug: false
+
+limits:
+  # 同时在线的自定义怪物上限；召唤、刷怪点和 API 生成共用该上限。
+  max-active-monsters: 2000
+
+monster:
+  # 怪物 AI、定时技能与血量阶段检查周期（毫秒），实际按 50 毫秒取整。
+  tick-millis: 500
+  # 重新选择追击目标的周期（毫秒）。
+  ai-refresh-millis: 1000
+  # 名牌与血条刷新周期（毫秒）；受击时会立即刷新。
+  name-refresh-millis: 1000
+  # 名牌权限判断和权限占位符取最近玩家的搜索半径（格）。
+  name-visibility-radius: 32.0
+
+spawner:
+  # 刷怪点条件检查周期（毫秒）。
+  tick-millis: 1000
+  # 在半径内寻找已加载区块时的随机尝试次数；不会主动加载区块。
+  chunk-attempts: 8
+  defaults:
+    radius: 8.0
+    interval-seconds: 30
+    max-alive: 3
+    min-players: 1
+    player-radius: 16.0
+
+integration:
+  level:
+    # 可选接入 MoBoxGame-Level；缺失时自动降级且不影响怪物运行。
+    # 怪物击杀积分由各怪物 kill-points 控制，掉落积分由掉落条目 level-points 控制。
+    enabled: true
